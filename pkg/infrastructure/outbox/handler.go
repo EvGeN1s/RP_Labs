@@ -140,7 +140,7 @@ func (h handler) sendEvents(ctx context.Context, needRetry chan bool) error {
 
 func (h handler) lastTrackedEvent(ctx context.Context, client *sqlx.Conn) (uint64, error) {
 	var lastEventID uint64
-	// TODO Необходимо написать запрос на получение данных из БД
+	// TODO Добавить работу с базой данных
 
 	err := client.GetContext(ctx, &lastEventID, fmt.Sprintf(``, h.transportName))
 	if err != nil {
@@ -175,7 +175,7 @@ func (h handler) unhandledEvents(ctx context.Context, conn *sqlx.Conn, lastTrack
 		}
 	}
 
-	// TODO Написать запрос на получние
+	// TODO Добавить работу с базой данных
 
 	var events []storedEvent
 	err = conn.SelectContext(ctx, &events, fmt.Sprintf(``, h.transportName, h.batchSize), lastTracked)
@@ -187,7 +187,7 @@ func (h handler) unhandledEvents(ctx context.Context, conn *sqlx.Conn, lastTrack
 }
 
 func (h handler) trackLastHandledEvent(ctx context.Context, client *sqlx.Conn, lastHandledEvent uint64) error {
-	// TODO Написать запрос на сохранение последних событий
+	// TODO Добавить работу с базой данных
 
 	return nil
 }

@@ -34,6 +34,7 @@ func (t *amqpTransport) handle(ctx context.Context, delivery Delivery) error {
 			return err
 		}
 		fmt.Println("event = ", e)
+
 		// TODO Добавить обарботку и обеспечить идемпотентность
 	default:
 		return errUnhandledDelivery
